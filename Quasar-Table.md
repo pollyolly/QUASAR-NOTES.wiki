@@ -5,11 +5,6 @@ v-slot:body-cell-[name-of-field]
 ```
 <template>
     <q-page class="flex">
-    <!-- <q-page class="flex flex-center"> -->
-         <!-- <q-toolbar-title>
-            {{ $route.name }}
-        </q-toolbar-title>
-         -->
         <div class="q-pa-lg" style="width: 100%">
             <!-- <div class="text-subtitle1 q-pa-sm">Use <kbd>SHIFT</kbd> to select / deselect a range and <kbd>CTRL</kbd> to add to selection</div> -->
             <q-table
@@ -37,6 +32,11 @@ v-slot:body-cell-[name-of-field]
                 </template>
                 </q-input>
             </template>
+             <template v-slot:body-cell-chatnumber="props">
+                <q-td :props="props">
+                    <q-btn unelevated color="primary" :label="props.row.chatnumber" />
+                </q-td>
+             </template>
             <template v-slot:body-cell-action="props">
                 <q-td :props="props">
                     <q-btn
